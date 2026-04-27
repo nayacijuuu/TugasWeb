@@ -1,0 +1,170 @@
+/* RESET & BASE */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #fef1f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+    background: #9caf88;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.title { 
+    margin: 0; 
+    font-size: 2.5em; 
+}
+
+.tagline { 
+    color: #fce4ec; 
+    margin-top: 10px; 
+}
+
+/* NAVBAR */
+.navbar {
+    background: white;
+    text-align: center;
+    padding: 15px;
+    border-bottom: 2px solid #ffb6c1;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #7d966d;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover { 
+    color: #ff8fa3; 
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* REVIEW CARD */
+.review-card { 
+    text-align: left; 
+}
+
+.series-title { 
+    color: #7d966d; 
+    font-size: 1.8em; 
+}
+
+.rating { 
+    font-weight: bold; 
+    color: #556b2f; 
+    font-size: 1.2em; 
+}
+
+/* TABLE */
+.watchlist {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.watchlist th, .watchlist td {
+    border: 1px solid #c8d1c1;
+    padding: 12px;
+    text-align: center;
+}
+
+.watchlist th { 
+    background: #9caf88; 
+    color: white; 
+}
+
+.watchlist tr:nth-child(even) { 
+    background: #f9fbf7; 
+}
+
+/* IMAGE */
+img {
+    max-width: 100%; /* Agar tidak pecah di layar kecil */
+    width: 300px;    /* Ukuran konsisten */
+    height: auto;
+    border-radius: 10px;
+    border: 6px solid #ffc0cb;
+    margin: 20px 0;
+}
+
+/* FORM */
+.review-form {
+    background: #f1f8e9;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.input-group {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #556b2f;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 2px solid #ffb6c1;
+    border-radius: 6px;
+    box-sizing: border-box; /* Sangat penting agar tidak melebar */
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    border-color: #9caf88;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    background: #ffb6c1;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+button:hover { 
+    background: #9caf88; 
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 50px;
+    background: #9caf88;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+hr { 
+    border: 0; 
+    border-top: 2px dashed #ffb6c1; 
+    margin: 40px 0; 
+}

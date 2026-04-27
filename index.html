@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LetterView - Platform Review Film & Series</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1 class="title">LetterView</h1>
+    <p class="tagline"><em>Temukan review series dan film terbaik di sini.</em></p>
+</header>
+
+<nav class="navbar">
+    <a href="index.html">Beranda</a>
+    <a href="page2.html">Explore Series</a>
+    <a href="#">Top Rated</a>
+    <a href="#">Profil Pengguna</a>
+</nav>
+
+<main class="container">
+    <h2>Review Terpopuler</h2>
+
+    <article class="review-card">
+        <h3 class="series-title">Stranger Things (Netflix Series)</h3>
+        <p>
+            Series ini membawa kita kembali ke era 80-an yang penuh dengan 
+            <strong>misteri supernatural</strong> dan <b>persahabatan</b> yang mengharukan.
+        </p>
+        
+        <img src="stranger_things_poster.jfif" alt="Poster Series Stranger Things">
+
+        <p><strong>Review Singkat:</strong> Sangat direkomendasikan untuk pecinta genre 
+        <em>Sci-Fi</em> dan horor klasik. Visual dan musiknya benar-benar juara!</p>
+        <p class="rating">Rating: ⭐ 4.9/5</p>
+    </article>
+
+    <hr>
+
+    <h2>Daftar Tontonan Selanjutnya</h2>
+    <table class="watchlist">
+        <thead>
+            <tr>
+                <th>Judul</th>
+                <th>Tipe</th>
+                <th>Season</th>
+                <th>Prioritas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Taxi Driver</td>
+                <td>Series</td>
+                <td>3 Season</td>
+                <td>Tinggi</td>
+            </tr>
+            <tr>
+                <td>Perfect Days</td>
+                <td>Film</td>
+                <td>-</td>
+                <td>Sedang</td>
+            </tr>
+            <tr>
+                <td>Wednesday</td>
+                <td>Series</td>
+                <td>2 Season</td>
+                <td>Tinggi</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Bagikan Review Kamu</h2>
+    <form class="review-form" method="post">
+        <label class="input-group">
+            Judul Series:
+            <input type="text" placeholder="Contoh: Stranger Things" required>
+        </label>
+
+        <label class="input-group">
+            Tanggal Tamat Nonton:
+            <input type="date" required>
+        </label>
+
+        <label class="input-group">
+            Skor Kepuasan (1-5):
+            <input type="number" min="1" max="5" required>
+        </label>
+
+        <label class="input-group">
+            Platform Streaming:
+            <select>
+                <option>Netflix</option>
+                <option>Disney+</option>
+                <option>HBO Go</option>
+                <option>Prime Video</option>
+            </select>
+        </label>
+
+        <label class="input-group">
+            Kesan Pesan:
+            <textarea rows="4" placeholder="Apa bagian favoritmu?" required></textarea>
+        </label>
+
+        <button type="submit">Posting Review</button>
+        <p id="pesan"></p>
+    </form>
+    <h2>Review Terbaru</h2>
+    <?php 
+        include 'config.php';
+
+        if (isset($_POST['kirim'])) {
+            $judul = $_POST['judul'];
+            $tanggal = $_POST['tanggal'];
+            $skor = $_POST['skor'];
+            $platform = $_POST['platform'];
+            $review = $_POST['review'];
+
+        if ($judul != "" && $review != "") {
+            mysqli_query($conn, "INSERT INTO review (judul,tanggal,skor,platform,isi)
+            VALUES ('$judul','$tanggal','$skor','$platform','$review')");
+
+            header("Location: index.php?status=sukses");
+            exit;
+        }
+    }
+    ?>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 LetterView</p>
+    <p>Naylarifa Maulida Asri - F1D02410019</p>
+</footer>
+
+</body>
+</html>
